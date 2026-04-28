@@ -1,7 +1,8 @@
 :root {
-    --primary-red: #D32F2F;
-    --dark-grey: #1A1A1A;
-    --section-gray: #2B2B2B;
+    /* Theme Update: Swapped Red for Racing Yellow and Deepened the Charcoal */
+    --primary-yellow: #FFD700;
+    --dark-grey: #121212;
+    --section-gray: #1E1E1E;
     --pure-white: #FFFFFF;
     --main-font: 'Montserrat', sans-serif;
     --transition: 0.25s ease-out;
@@ -20,13 +21,13 @@ a, button, .tab-link { text-decoration: none !important; color: inherit !importa
 /* =====================
    HEADER
    ===================== */
-.main-header { position: sticky; top: 0; z-index: 1000; background: #fff !important; border-bottom: 3px solid var(--primary-red); padding: 0.8rem 0; height: var(--header-height); }
+.main-header { position: sticky; top: 0; z-index: 1000; background: #fff !important; border-bottom: 3px solid var(--primary-yellow); padding: 0.8rem 0; height: var(--header-height); }
 .header-container { display: flex; justify-content: space-between; align-items: center; height: 100%; }
 .header-logo { max-height: 55px; }
 
 .nav-links { display: flex; align-items: center; gap: 3.5rem !important; }
 .nav-links a { font-weight: 700; text-transform: uppercase; font-size: 0.9rem; font-family: var(--main-font) !important; }
-.nav-links a:hover:not(.cta-button) { color: var(--primary-red) !important; transform: translateY(-2px); }
+.nav-links a:hover:not(.cta-button) { color: var(--primary-yellow) !important; transform: translateY(-2px); }
 
 /* =====================
    MOBILE TOGGLE
@@ -35,7 +36,7 @@ a, button, .tab-link { text-decoration: none !important; color: inherit !importa
 .mobile-menu-toggle span { display: block; width: 25px; height: 3px; background: var(--dark-grey); border-radius: 2px; transition: var(--transition); }
 
 /* =====================
-   MOBILE DRAWER — styled to match desktop nav
+   MOBILE DRAWER
    ===================== */
 .drawer-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1999; display: none !important; }
 .drawer-overlay.active { display: block !important; }
@@ -48,7 +49,7 @@ a, button, .tab-link { text-decoration: none !important; color: inherit !importa
     background: #fff;
     z-index: 2000;
     transition: top 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-    border-bottom: 4px solid var(--primary-red);
+    border-bottom: 4px solid var(--primary-yellow);
 }
 .mobile-drawer.active { top: 0 !important; }
 
@@ -65,7 +66,7 @@ a, button, .tab-link { text-decoration: none !important; color: inherit !importa
     line-height: 1;
     background: none;
     border: none;
-    color: var(--primary-red) !important;
+    color: var(--primary-yellow) !important;
     cursor: pointer;
     padding: 0 0.25rem;
     font-weight: 700;
@@ -78,7 +79,6 @@ a, button, .tab-link { text-decoration: none !important; color: inherit !importa
     gap: 0;
 }
 
-/* Drawer links — match desktop nav style */
 .drawer-link {
     font-family: var(--main-font) !important;
     font-weight: 700 !important;
@@ -90,7 +90,7 @@ a, button, .tab-link { text-decoration: none !important; color: inherit !importa
     border-bottom: 1px solid #f0f0f0;
     display: block;
 }
-.drawer-link:hover { color: var(--primary-red) !important; padding-left: 6px; }
+.drawer-link:hover { color: var(--primary-yellow) !important; padding-left: 6px; }
 
 .drawer-btn {
     margin-top: 1.5rem;
@@ -118,20 +118,19 @@ a, button, .tab-link { text-decoration: none !important; color: inherit !importa
 /* =====================
    HERO
    ===================== */
-/* FIX: fallback bg color for slow image loads */
 .hero {
     padding: 12rem 0;
     color: #fff;
     text-align: center;
-    background-color: #1a1a1a;
-    background-image: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('hero.jpg');
+    background-color: var(--dark-grey);
+    background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('hero.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 }
 .hero-title { font-size: 3.2rem; font-weight: 900; margin-bottom: 1.5rem; line-height: 1.2; color: #fff !important; }
 .hero-description { color: #eee !important; margin-bottom: 4rem; font-size: 1.2rem; }
-.text-red-hero { color: #FF5252 !important; font-weight: 900; }
+.text-red-hero { color: var(--primary-yellow) !important; font-weight: 900; }
 .hero-ctas { display: flex; justify-content: center; gap: 4rem !important; flex-wrap: wrap; }
 
 /* =====================
@@ -150,12 +149,14 @@ a, button, .tab-link { text-decoration: none !important; color: inherit !importa
     white-space: nowrap;
     letter-spacing: 0.5px;
 }
-.cta-button.primary { background: var(--primary-red); color: #fff !important; border-color: var(--primary-red); }
+.cta-button.primary { background: var(--primary-yellow); color: #000 !important; border-color: var(--primary-yellow); }
 .cta-button.secondary { background: transparent; color: #fff !important; border-color: #fff; }
-.cta-button.header-btn { background: #fff; color: var(--primary-red) !important; border-color: var(--primary-red); }
+.cta-button.header-btn { background: #fff; color: #000 !important; border-color: var(--primary-yellow); }
 
-.cta-button:hover { transform: scale(1.05) translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); color: #fff !important; }
-.cta-button.header-btn:hover { background: var(--primary-red); color: #fff !important; }
+.cta-button:hover { transform: scale(1.05) translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
+.cta-button.primary:hover { background: #fff; border-color: #fff; color: #000 !important; }
+.cta-button.secondary:hover { background: var(--primary-yellow); border-color: var(--primary-yellow); color: #000 !important; }
+.cta-button.header-btn:hover { background: var(--primary-yellow); border-color: var(--primary-yellow); color: #000 !important; }
 
 /* =====================
    SERVICES TABS
@@ -163,7 +164,6 @@ a, button, .tab-link { text-decoration: none !important; color: inherit !importa
 .services-section { padding: 6rem 0; }
 .services-section .section-title { margin-bottom: 5.5rem; }
 
-/* FIX: wrapper for scroll-fade indicator */
 .tab-list-wrapper { position: relative; }
 .tab-list-wrapper::after {
     content: '';
@@ -177,18 +177,14 @@ a, button, .tab-link { text-decoration: none !important; color: inherit !importa
 
 .tab-list {
     display: flex;
-    /* 1. REDUCED GAP: Items are closer together */
     gap: 0.8rem; 
     border-bottom: 2px solid #ddd;
     padding-bottom: 1.5rem;
     margin-bottom: 4rem;
     flex-wrap: nowrap !important;
-    
-    /* 2. CLIPPING FIX: Aligns to left so "Entretien" isn't cut off */
     justify-content: flex-start; 
     padding-left: 20px; 
     padding-right: 20px;
-    
     overflow-x: auto;
     scrollbar-width: none;
 }
@@ -200,7 +196,6 @@ a, button, .tab-link { text-decoration: none !important; color: inherit !importa
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    /* 3. REDUCED PADDING: Pills are more compact */
     padding: 0.6rem 1rem; 
     white-space: nowrap;
     border: none !important;
@@ -208,13 +203,12 @@ a, button, .tab-link { text-decoration: none !important; color: inherit !importa
 }
 
 .tab-link.active {
-    background: var(--primary-red) !important;
-    color: #fff !important;
+    background: var(--primary-yellow) !important;
+    color: #000 !important;
     border-radius: 50px !important;
-    box-shadow: 0 4px 15px rgba(211, 47, 47, 0.3);
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
 }
 
-/* 4. DESKTOP CENTERING: Keeps them centered on big screens only */
 @media (min-width: 1024px) {
     .tab-list {
         justify-content: center;
@@ -246,12 +240,11 @@ section#about * { color: #FFFFFF !important; }
 .about-header { text-align: left; padding-bottom: 1.5rem; }
 .about-story { font-size: 1.05rem; line-height: 1.8; }
 
-/* Trust badges */
 .trust-badges { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.6rem; }
 .trust-item { font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; color: #fff !important; }
-.trust-check { color: #FF5252 !important; margin-right: 0.5rem; }
+.trust-check { color: var(--primary-yellow) !important; margin-right: 0.5rem; }
 
-.carousel-img { height: 450px; object-fit: cover; border-radius: 20px; }
+.carousel-img { height: 450px; object-fit: cover; border-radius: 20px; border: 1px solid #444; }
 
 /* =====================
    REVIEWS
@@ -263,10 +256,9 @@ section#about * { color: #FFFFFF !important; }
    ===================== */
 section#contact { background-color: var(--section-gray) !important; padding: 6rem 0; }
 section#contact .info-item * { color: #FFFFFF !important; }
-section#contact .contact-header-main { color: var(--primary-red) !important; margin-bottom: 5rem; }
+section#contact .contact-header-main { color: var(--primary-yellow) !important; margin-bottom: 5rem; }
 
-/* Make phone numbers clickable and styled */
-section#contact a { color: #fff !important; text-decoration: underline !important; }
+section#contact a { color: var(--primary-yellow) !important; text-decoration: underline !important; }
 
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; text-align: left; }
 .info-item { margin-bottom: 2rem; }
@@ -276,14 +268,14 @@ section#contact a { color: #fff !important; text-decoration: underline !importan
 /* =====================
    FOOTER
    ===================== */
-.main-footer { background-color: #000000 !important; color: #FFFFFF !important; border-top: 4px solid var(--primary-red); padding: 4rem 0 0; }
+.main-footer { background-color: #000000 !important; color: #FFFFFF !important; border-top: 4px solid var(--primary-yellow); padding: 4rem 0 0; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; }
 .footer-logo { max-height: 80px; margin-bottom: 1rem; }
 .footer-tagline { font-size: 0.85rem; color: #aaa !important; margin-top: 0.5rem; line-height: 1.6; }
-.footer-col h5 { font-family: var(--main-font) !important; font-weight: 900 !important; text-transform: uppercase !important; font-size: 0.8rem; letter-spacing: 1px; color: var(--primary-red) !important; margin-bottom: 1rem; }
+.footer-col h5 { font-family: var(--main-font) !important; font-weight: 900 !important; text-transform: uppercase !important; font-size: 0.8rem; letter-spacing: 1px; color: var(--primary-yellow) !important; margin-bottom: 1rem; }
 .footer-col p { font-size: 0.85rem; color: #bbb !important; margin-bottom: 0.4rem; }
 .footer-col a { color: #bbb !important; }
-.footer-col a:hover { color: #fff !important; }
+.footer-col a:hover { color: var(--primary-yellow) !important; }
 .footer-bottom { border-top: 1px solid #222; padding: 1.5rem 0; font-size: 0.8rem; color: #666 !important; }
 
 /* =====================
@@ -292,7 +284,7 @@ section#contact a { color: #fff !important; text-decoration: underline !importan
 @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
 /* =====================
-   RESPONSIVE — TABLET
+   RESPONSIVE — TABLET & MOBILE
    ===================== */
 @media (max-width: 991px) {
     .about-grid, .contact-grid { grid-template-columns: 1fr; text-align: center; }
@@ -302,34 +294,18 @@ section#contact a { color: #fff !important; text-decoration: underline !importan
     .footer-col:first-child { grid-column: 1 / -1; text-align: center; }
 }
 
-/* =====================
-   RESPONSIVE — MOBILE
-   ===================== */
 @media (max-width: 768px) {
-    /* Header */
     .nav-links { display: none !important; }
     .mobile-menu-toggle { display: flex !important; }
-
-    /* FIX: Hero padding */
     .hero { padding: 6rem 1.5rem; }
     .hero-title { font-size: 2.2rem; }
     .hero-description { font-size: 1rem; margin-bottom: 2.5rem; }
-
-    /* FIX: Hero CTA stacking */
     .hero-ctas { flex-direction: column; align-items: center; gap: 1rem !important; }
     .hero-ctas .cta-button { width: 82%; text-align: center; }
-
-    /* Tabs */
     .tab-list { justify-content: flex-start; padding-left: 15px; }
     .tab-list-wrapper::after { display: block; }
-
-    /* FIX: Service card padding */
     .service-card { padding: 2rem 1.5rem; border-radius: 20px; }
-
-    /* Carousel */
     .carousel-img { height: 260px; }
-
-    /* Footer */
     .footer-grid { grid-template-columns: 1fr; text-align: center; }
     .footer-col:first-child { grid-column: auto; }
 }
